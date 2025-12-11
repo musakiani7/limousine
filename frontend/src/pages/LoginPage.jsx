@@ -56,21 +56,49 @@ const LoginPage = () => {
         }
       }
 
-      // If there's booking data, navigate to payment, otherwise go home
+      // If there's booking data, navigate to checkout, otherwise go to dashboard
       if (bookingData) {
-        navigate('/payment', { 
+        navigate('/checkout', { 
           state: { 
             booking: bookingData
           }
         });
       } else {
-        navigate('/');
+        navigate('/dashboard');
       }
     } catch (err) {
       console.error('Login error:', err);
       setIsLoading(false);
       setError('Unable to reach server. Please try again later.');
     }
+  };
+
+  const handleGoogleLogin = () => {
+    // Store booking data in sessionStorage if it exists
+    if (bookingData) {
+      sessionStorage.setItem('pendingBooking', JSON.stringify(bookingData));
+    }
+
+    // Google OAuth2 client ID (you'll need to add this to .env)
+    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+    const redirectUri = `${window.location.origin}/auth/google/callback`;
+    
+    // If no client ID is configured, show error
+    if (!clientId) {
+      alert('Google Sign-In is not configured. Please contact support.');
+      return;
+    }
+
+    // Google OAuth URL
+    const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?` +
+      `client_id=${clientId}&` +
+      `redirect_uri=${encodeURIComponent(redirectUri)}&` +
+      `response_type=token&` +
+      `scope=${encodeURIComponent('openid email profile')}&` +
+      `prompt=select_account`;
+
+    // Redirect to Google login
+    window.location.href = googleAuthUrl;
   };
 
   const features = [
@@ -187,7 +215,7 @@ const LoginPage = () => {
               </div>
 
               <div className="social-login">
-                <button type="button" className="social-btn google-btn">
+                <button type="button" className="social-btn google-btn" onClick={handleGoogleLogin}>
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path d="M19.8055 10.2292C19.8055 9.55056 19.7508 8.86709 19.6359 8.19788H10.2002V12.0492H15.6014C15.3773 13.2911 14.6571 14.3898 13.6025 15.0879V17.5866H16.825C18.7174 15.8449 19.8055 13.2728 19.8055 10.2292Z" fill="#4285F4"/>
                     <path d="M10.2002 20.0006C12.9515 20.0006 15.2694 19.1151 16.8304 17.5865L13.6079 15.0879C12.7065 15.6979 11.5518 16.0433 10.2056 16.0433C7.5461 16.0433 5.28897 14.2834 4.48894 11.9169H1.16699V14.4927C2.76846 17.6841 6.31949 20.0006 10.2002 20.0006Z" fill="#34A853"/>

@@ -20,19 +20,29 @@ import LimousineServicesPage from './pages/LimousineServicesPage';
 import ChauffeurServicesPage from './pages/ChauffeurServicesPage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
+import CustomerDashboard from './pages/CustomerDashboard';
+import AdminLogin from './pages/AdminLogin';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminDashboardTest from './pages/AdminDashboardTest';
+import ChauffeurDashboard from './pages/ChauffeurDashboard';
+import GoogleCallback from './pages/GoogleCallback';
 import ScrollToTop from './components/ScrollToTop';
 import './App.css';
-
-// Placeholder pages for different modules
-const CustomerDashboard = () => <div className="container section"><h1>Customer Dashboard</h1></div>;
-const ChauffeurDashboard = () => <div className="container section"><h1>Chauffeur Dashboard</h1></div>;
-const AdminDashboard = () => <div className="container section"><h1>Admin Dashboard</h1></div>;
 
 function App() {
   return (
     <Router>
       <ScrollToTop />
       <Routes>
+        {/* Dashboard routes without MainLayout (no header/footer) */}
+        <Route path="dashboard" element={<CustomerDashboard />} />
+        <Route path="admin/login" element={<AdminLogin />} />
+        <Route path="admin/dashboard" element={<AdminDashboard />} />
+        <Route path="admin/test" element={<AdminDashboardTest />} />
+        <Route path="chauffeur-dashboard" element={<ChauffeurDashboard />} />
+        <Route path="/auth/google/callback" element={<GoogleCallback />} />
+        
+        {/* Regular routes with MainLayout (includes header/footer) */}
         <Route path="/" element={<MainLayout />}>
           <Route index element={<HomePage />} />
             <Route path="/services/city-to-city" element={<CityToCityPage />} />
@@ -52,9 +62,7 @@ function App() {
             <Route path="/business/travel-agencies" element={<TravelAgenciesPage />} />
             <Route path="/business/strategic-partnerships" element={<StrategicPartnershipsPage />} />
             <Route path="/business/events" element={<EventsPage />} />
-          <Route path="customer/*" element={<CustomerDashboard />} />
           <Route path="chauffeur/*" element={<ChauffeurDashboard />} />
-          <Route path="admin/*" element={<AdminDashboard />} />
           <Route path="login" element={<LoginPage />} />
           <Route path="signup" element={<SignupPage />} />
         </Route>

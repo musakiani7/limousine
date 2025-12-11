@@ -209,6 +209,94 @@ exports.updateProfile = async (req, res) => {
   }
 };
 
+// @desc    Google OAuth login
+// @route   GET /api/auth/google
+// @access  Public
+exports.googleAuth = async (req, res) => {
+  try {
+    const { token } = req.query;
+    
+    if (!token) {
+      return res.status(400).json({
+        success: false,
+        message: 'Google token is required'
+      });
+    }
+
+    // Verify Google token and get user info
+    const axios = require('axios');
+    const googleResponse = await axios.get(
+      `https://www.googleapis.com/oauth2/v3/userinfo?access_token=${token}`
+    );
+
+    const { sub: googleId, email, given_name, family_name, picture } = googleResponse.data;
+
+    // Check if customer exists with this Google ID
+    let customer = await Customer.findOne({ googleId });
+
+    if (!customer) {
+      // Check if customer exists with this email
+      customer = await Customer.findOne({ email });
+      
+      if (customer) {
+        // Link Google account to existing customer
+        customer.googleId = googleId;
+        customer.authProvider = 'google';
+        if (picture) customer.profileImage = picture;
+        await customer.save();
+      } else {
+        // Create new customer with Google data
+        customer = await Customer.create({
+          firstName: given_name || 'User',
+          lastName: family_name || '',
+          email,
+          phone: '', // Will need to be added later
+          googleId,
+          authProvider: 'google',
+          profileImage: picture,
+          isVerified: true, // Google emails are verified
+        });
+      }
+    }
+
+    // Update last login
+    customer.lastLogin = new Date();
+    await customer.save();
+
+    // Generate JWT token
+    const jwtToken = generateToken(customer._id);
+
+    // Redirect to frontend with token
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    res.redirect(`${frontendUrl}/auth/google/callback?token=${jwtToken}`);
+
+  } catch (error) {
+    console.error('Google OAuth error:', error);
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    res.redirect(`${frontendUrl}/auth/google/callback?error=${encodeURIComponent(error.message)}`);
+  }
+};
+
+// @desc    Get customer profile (used by OAuth callback)
+// @route   GET /api/auth/me
+// @access  Private
+exports.getMe = async (req, res) => {
+  try {
+    const customer = await Customer.findById(req.customer._id).select('-password');
+    
+    res.json({
+      success: true,
+      customer,
+    });
+  } catch (error) {
+    console.error('Get me error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching customer data'
+    });
+  }
+};
+
 // Middleware to protect routes
 exports.protect = async (req, res, next) => {
   let token;

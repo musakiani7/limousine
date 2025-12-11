@@ -142,6 +142,61 @@ const chauffeurSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  isOnline: {
+    type: Boolean,
+    default: false,
+  },
+  
+  // Rating
+  rating: {
+    type: Number,
+    default: 0,
+    min: 0,
+    max: 5,
+  },
+  totalRatings: {
+    type: Number,
+    default: 0,
+  },
+  
+  // Availability Schedule
+  availability: {
+    monday: {
+      enabled: { type: Boolean, default: false },
+      startTime: { type: String, default: '09:00' },
+      endTime: { type: String, default: '17:00' }
+    },
+    tuesday: {
+      enabled: { type: Boolean, default: false },
+      startTime: { type: String, default: '09:00' },
+      endTime: { type: String, default: '17:00' }
+    },
+    wednesday: {
+      enabled: { type: Boolean, default: false },
+      startTime: { type: String, default: '09:00' },
+      endTime: { type: String, default: '17:00' }
+    },
+    thursday: {
+      enabled: { type: Boolean, default: false },
+      startTime: { type: String, default: '09:00' },
+      endTime: { type: String, default: '17:00' }
+    },
+    friday: {
+      enabled: { type: Boolean, default: false },
+      startTime: { type: String, default: '09:00' },
+      endTime: { type: String, default: '17:00' }
+    },
+    saturday: {
+      enabled: { type: Boolean, default: false },
+      startTime: { type: String, default: '09:00' },
+      endTime: { type: String, default: '17:00' }
+    },
+    sunday: {
+      enabled: { type: Boolean, default: false },
+      startTime: { type: String, default: '09:00' },
+      endTime: { type: String, default: '17:00' }
+    }
+  },
   
   // Timestamps
   createdAt: {

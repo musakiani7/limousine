@@ -29,4 +29,8 @@ router.post('/login', loginValidation, authController.login);
 router.get('/profile', authController.protect, authController.getProfile);
 router.put('/profile', authController.protect, authController.updateProfile);
 
+// Google OAuth routes
+router.get('/google', authController.googleAuth);
+router.get('/me', authController.protect, authController.getMe);
+
 module.exports = router;

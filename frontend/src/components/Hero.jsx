@@ -58,8 +58,8 @@ const Hero = () => {
     <section className="hero">
       <div className="hero-background">
         <div className="hero-image-overlay">
-          <h1 className="hero-title">{t('hero.title')}</h1>
-          <p className="hero-subtitle">{t('hero.subtitle')}</p>
+          <h1 className="hero-title">{t('Premium Chauffeur Services')}</h1>
+          <p className="hero-subtitle">{t('Ride Serene')}</p>
         </div>
       </div>
       
@@ -74,7 +74,7 @@ const Hero = () => {
                 >
                   <div className="card-content">
                     <ArrowRight size={24} />
-                    <span>{t('hero.oneWay')}</span>
+                    <span>{t('One Way')}</span>
                   </div>
                 </button>
                 <button
@@ -84,7 +84,7 @@ const Hero = () => {
                 >
                   <div className="card-content">
                     <Clock size={24} />
-                    <span>{t('hero.byTheHour')}</span>
+                    <span>{t('By The Hour')}</span>
                   </div>
                 </button>
               </div>
@@ -93,12 +93,12 @@ const Hero = () => {
                 <div className="form-group">
                   <label htmlFor="from">
                     <MapPin size={18} />
-                    {t('common.from')}
+                    {t('From')}
                   </label>
                   <AutocompleteInput
                     id="from"
                     name="from"
-                    placeholder={t('hero.pickupLocation')}
+                    placeholder={t('pickupLocation')}
                     value={formData.from}
                     onChange={handleInputChange}
                     returnPlaceDetails={true}
@@ -119,12 +119,12 @@ const Hero = () => {
                   <div className="form-group">
                     <label htmlFor="to">
                       <MapPin size={18} />
-                      {t('common.to')}
+                      {t('To')}
                     </label>
                     <AutocompleteInput
                       id="to"
                       name="to"
-                      placeholder={t('hero.pickupLocation')}
+                      placeholder={t('pickupLocation')}
                       value={formData.to}
                       onChange={handleInputChange}
                       returnPlaceDetails={true}
@@ -145,7 +145,7 @@ const Hero = () => {
                   <div className="form-group">
                     <label htmlFor="duration">
                       <Clock size={18} />
-                      {t('common.duration')}
+                      {t('Duration')}
                     </label>
                     <select
                       id="duration"
@@ -171,7 +171,7 @@ const Hero = () => {
                   <div className="form-group">
                     <label htmlFor="date">
                       <Calendar size={18} />
-                      {t('common.date')}
+                      {t('Date')}
                     </label>
                     <input
                       type="date"
@@ -187,7 +187,7 @@ const Hero = () => {
                   <div className="form-group">
                     <label htmlFor="time">
                       <Clock size={18} />
-                      {t('common.time')}
+                      {t('Time')}
                     </label>
                     <input
                       type="time"
@@ -204,18 +204,18 @@ const Hero = () => {
               {/* Live preview of selected locations */}
               <div className="location-preview" style={{margin: '10px 0', padding: '8px 12px', background: '#f7f7f7', borderRadius: 6}}>
                 <div style={{display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap'}}>
-                  <div><strong>{t('common.from')}:</strong>&nbsp;{formData.from ? formData.from : '—'}</div>
+                  <div><strong>{t('From')}:</strong>&nbsp;{formData.from ? formData.from : '—'}</div>
                   {rideType === 'one-way' && (
-                    <div><strong>{t('common.to')}:</strong>&nbsp;{formData.to ? formData.to : '—'}</div>
+                    <div><strong>{t('To')}:</strong>&nbsp;{formData.to ? formData.to : '—'}</div>
                   )}
                   {rideType === 'by-hour' && (
-                    <div><strong>{t('common.duration')}:</strong>&nbsp;{formData.duration} {t('common.hours')}</div>
+                    <div><strong>{t('duration')}:</strong>&nbsp;{formData.duration} {t('hours')}</div>
                   )}
                 </div>
               </div>
 
               <button type="submit" className="btn btn-primary search-btn">
-                {t('common.search')}
+                {t('Search')}
               </button>
             </form>
         </div>

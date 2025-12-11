@@ -30,9 +30,21 @@ const customerSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: [true, 'Password is required'],
+    required: function() {
+      return !this.googleId; // Password required only if not using Google OAuth
+    },
     minlength: [6, 'Password must be at least 6 characters'],
     select: false, // Don't return password by default
+  },
+  googleId: {
+    type: String,
+    unique: true,
+    sparse: true, // Allows multiple null values
+  },
+  authProvider: {
+    type: String,
+    enum: ['local', 'google'],
+    default: 'local',
   },
   isVerified: {
     type: Boolean,
@@ -45,11 +57,34 @@ const customerSchema = new mongoose.Schema({
   lastLogin: {
     type: Date,
   },
+  wallet: {
+    balance: {
+      type: Number,
+      default: 0,
+    },
+    currency: {
+      type: String,
+      default: 'USD',
+    },
+  },
+  preferences: {
+    defaultVehicleClass: String,
+    notifications: {
+      email: { type: Boolean, default: true },
+      sms: { type: Boolean, default: true },
+      push: { type: Boolean, default: true },
+    },
+    language: {
+      type: String,
+      default: 'en',
+    },
+  },
+  profileImage: String,
 });
 
-// Hash password before saving
+// Hash password before saving (skip for OAuth users)
 customerSchema.pre('save', async function(next) {
-  if (!this.isModified('password')) {
+  if (!this.isModified('password') || !this.password) {
     return next();
   }
 

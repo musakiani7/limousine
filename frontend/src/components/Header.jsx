@@ -88,8 +88,6 @@ const Header = () => {
             )}
           </div>
 
-          <Link to="/help" className="nav-link">{t('header.help')}</Link>
-
           <Link to="/login" className="btn btn-outline sign-in-btn">
             <User size={18} />
             {t('header.signIn')}

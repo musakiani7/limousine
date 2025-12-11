@@ -501,11 +501,11 @@ const BecomeChauffeurPage = () => {
 
   const faqs = [
     {
-      question: 'Can anyone become a Blacklane partner?',
-      answer: 'To become a Blacklane partner, you need to have a professional chauffeur license, appropriate insurance, and meet our vehicle standards. We welcome both individual chauffeurs and fleet operators.'
+      question: 'Can anyone become a Rideserene partner?',
+      answer: 'To become a Rideserene partner, you need to have a professional chauffeur license, appropriate insurance, and meet our vehicle standards. We welcome both individual chauffeurs and fleet operators.'
     },
     {
-      question: 'How many rides can I do with Blacklane per month?',
+      question: 'How many rides can I do with Rideserene per month?',
       answer: 'There is no limit to the number of rides you can accept. You have complete flexibility to set your own schedule and accept as many rides as you wish.'
     },
     {
@@ -513,15 +513,15 @@ const BecomeChauffeurPage = () => {
       answer: 'Payments are processed monthly and transferred directly to your bank account. You\'ll receive detailed statements showing all completed rides and earnings.'
     },
     {
-      question: 'Which vehicles can I use to work with Blacklane?',
+      question: 'Which vehicles can I use to work with Rideserene?',
       answer: 'We accept premium sedans and SUVs that are no more than 5 years old, well-maintained, smoke-free, and meet our quality standards. Popular models include Mercedes E-Class, BMW 5 Series, and similar vehicles.'
     },
     {
-      question: 'How do I apply to partner with Blacklane?',
+      question: 'How do I apply to partner with Rideserene?',
       answer: 'Click the "Apply now" button on this page to start your application. You\'ll need to provide your professional details, license information, and vehicle documentation.'
     },
     {
-      question: 'Does Blacklane work with electric vehicles?',
+      question: 'Does Rideserene work with electric vehicles?',
       answer: 'Yes! We actively encourage our partners to use electric and hybrid vehicles as part of our commitment to sustainability.'
     }
   ];
@@ -550,7 +550,7 @@ const BecomeChauffeurPage = () => {
             </button>
 
             <div className="registration-header">
-              <h2 className="registration-title">BLACKLANE PARTNER</h2>
+              <h2 className="registration-title">Rideserene PARTNER</h2>
               <h3 className="registration-subtitle">Register</h3>
             </div>
 
@@ -602,7 +602,7 @@ const BecomeChauffeurPage = () => {
             {step === 2 && (
               <form className="registration-form">
                 <div className="requirements-box">
-                  <h4>Requirements to Drive with Blacklane</h4>
+                  <h4>Requirements to Drive with Rideserene</h4>
                   <ul className="requirements-list">
                     <li>Valid driver's license (minimum 3 years driving experience)</li>
                     <li>Professional vehicle (maximum 4 years old)</li>
@@ -1039,9 +1039,9 @@ const BecomeChauffeurPage = () => {
       {/* Intro Section */}
       <section className="intro-section section">
         <div className="container">
-          <h2 className="section-title-chauffeur">Grow your business with Blacklane</h2>
+          <h2 className="section-title-chauffeur">Grow your business with Rideserene</h2>
           <p className="section-description-chauffeur">
-            Blacklane's app and web-portal connect licensed and insured chauffeur partners with a global client base of sophisticated 
+            Rideserene app and web-portal connect licensed and insured chauffeur partners with a global client base of sophisticated 
             business travelers and leisure travelers. You can add rides to your calendar as you could more sources your main source or relay less 
             on other sources. We are committed to supporting our chauffeurs with service quality standards, marketing, and technology that help 
             you cater to chauffeurs with ensuring exceptional service for guests.
@@ -1054,9 +1054,9 @@ const BecomeChauffeurPage = () => {
         <div className="container">
           <div className="testimonial-box">
             <p className="testimonial-quote">
-              "Blacklane is 60% of my revenue. I've grown from 2 to 20 chauffeurs and have 10 vehicles from working with them."
+              "Rideserene is 60% of my revenue. I've grown from 2 to 20 chauffeurs and have 10 vehicles from working with them."
             </p>
-            <p className="testimonial-author">Angel T., Blacklane chauffeur, Madrid</p>
+            <p className="testimonial-author">Angel T., Rideserene chauffeur, Madrid</p>
           </div>
         </div>
       </section>
@@ -1133,8 +1133,8 @@ const BecomeChauffeurPage = () => {
               <h2 className="sustainability-title">Driving a sustainable future</h2>
               <p className="sustainability-description">
                 As pioneers of sustainable chauffeuring, we're committed to reducing travel's impact in all our cities, offering 
-                moving toward making all of our cities electric. Our acquisition of business towards Blacklane chauffeur service 
-                has been one of our first major sustainability commitments. Since 2018, Blacklane has increased the use of hybrid 
+                moving toward making all of our cities electric. Our acquisition of business towards Rideserene chauffeur service 
+                has been one of our first major sustainability commitments. Since 2018, Rideserene has increased the use of hybrid 
                 and electric cars in our offering in Paris, some cities drive 24/7 in carbon offset and we're working on offsetting all 
                 of our carbon emissions since the company founding in 2011.
               </p>
